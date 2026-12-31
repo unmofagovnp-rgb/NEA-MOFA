@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Council for Disaster PDF</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #333;
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        .toolbar {
+            background: #222;
+            padding: 12px 20px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            color: white;
+        }
+
+        .btn {
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn:hover {
+            background: #0056b3;
+        }
+
+        iframe {
+            width: 100%;
+            flex-grow: 1;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="toolbar">
+                <!-- Option 2: Download a ZIP file directly -->
+        <a href="PresidentChina.zip" download="PresidentChina.zip" class="btn">7126-शुभकामना कार्ड प्रेषित गरिएको सम्बन्धमा।- President China.zip</a>
+    </div>
+
+    <iframe src="President - China NV.pdf" type="application/pdf"></iframe>
+
+    <script>
+        function downloadAllPDFs() {
+            // List your PDF file paths here
+            const pdfFiles = [
+                'resident.pdf',
+                'document2.pdf',
+                'document3.pdf'
+            ];
+
+            pdfFiles.forEach((file, index) => {
+                // Slight delay helps prevent browsers from blocking multiple downloads
+                setTimeout(() => {
+                    const link = document.createElement('a');
+                    link.href = file;
+                    link.download = file;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                }, index * 300);
+            });
+        }
+    </script>
+
+</body>
+</html>
